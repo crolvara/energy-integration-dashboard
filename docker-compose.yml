@@ -1,0 +1,42 @@
+# Local full-stack backend: PostgreSQL + FastAPI integration layer.
+# The React frontend runs separately via `npm run dev` (Vite HMR) and points
+# at this stack with VITE_TRANSPORT=ws.
+#
+#   docker compose up --build
+#
+# The project name is pinned explicitly. Compose otherwise derives it from the
+# directory name, so renaming the checkout would orphan the running containers
+# and the pgdata volume (old containers keep holding ports 5432/8000 while a
+# fresh, empty stack is created under the new name).
+name: energy-platform-dashboard
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: energy
+      POSTGRES_PASSWORD: energy
+      POSTGRES_DB: energy
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U energy -d energy']
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://energy:energy@db:5432/energy
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - '8000:8000'
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

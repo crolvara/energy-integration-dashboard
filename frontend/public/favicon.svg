@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Same mark as src/components/Logo.tsx; inverts with the browser theme so
+       it stays legible on both a light and a dark tab strip. -->
+  <style>
+    .ink { fill: #1b1b1b }
+    @media (prefers-color-scheme: dark) { .ink { fill: #f0f1f3 } }
+  </style>
+  <path d="M16 2 L20.67 11 H11.33 Z" fill="#e8492b"/>
+  <path class="ink" d="M10.3 13 H21.7 L25.07 19.5 H6.93 Z"/>
+  <path class="ink" d="M5.89 21.5 H26.11 L30 29 H2 Z" opacity=".45"/>
+</svg>

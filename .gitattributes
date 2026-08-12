@@ -1,0 +1,20 @@
+# Normalise line endings: LF in the repository, native in the working tree.
+# Authored on Windows, built in Linux containers and on Linux CI runners.
+* text=auto eol=lf
+
+# Shell scripts and Docker files must keep LF even when checked out on Windows.
+*.sh    text eol=lf
+Dockerfile text eol=lf
+
+# Binary assets — never touch these.
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+
+# Generated: collapsed in GitHub diffs and excluded from language statistics.
+package-lock.json linguist-generated=true
+
+# Documentation should not be counted as the repository's language.
+docs/* linguist-documentation=true

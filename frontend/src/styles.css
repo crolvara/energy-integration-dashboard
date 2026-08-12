@@ -1,0 +1,853 @@
+/* =========================================================================
+   Energy Integration Dashboard — design system
+   Tokens first, then layout. Light + dark via prefers-color-scheme.
+   Brand: ink #1B1B1B, solar accent #E8492B, muted #8A8A8A.
+   ========================================================================= */
+
+:root {
+  /* Surfaces & text (light) */
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #fafbfc;
+  --border: #e5e8ec;
+  --border-strong: #d4d9e0;
+  --text: #1b1b1b;
+  --text-muted: #626a76;
+  --text-faint: #99a1ad;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+
+  /* Brand */
+  --accent: #e8492b;
+
+  /* Semantic energy colours */
+  --c-solar: #ec7a17;
+  --c-battery: #1a9e6a;
+  --c-grid: #2f6be0;
+  --c-ev: #7a5bf0;
+  --c-load: #5b6675;
+
+  /* Status tones */
+  --tone-ok: #1a9e6a;
+  --tone-warn: #d98207;
+  --tone-error: #e0443f;
+  --tone-muted: #8a8a8a;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1015;
+    --surface: #161a21;
+    --surface-2: #1b2029;
+    --border: #262c37;
+    --border-strong: #333b48;
+    --text: #e7eaee;
+    --text-muted: #98a1ad;
+    --text-faint: #6a7381;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+
+    --accent: #ff5c3d;
+    --c-solar: #f0902f;
+    --c-battery: #2bbd85;
+    --c-grid: #5a8cf0;
+    --c-ev: #9a80ff;
+    --c-load: #7d8998;
+    --tone-ok: #2bbd85;
+    --tone-warn: #e5a13a;
+    --tone-error: #ff6b66;
+    --tone-muted: #8a94a1;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- App shell ---------------------------------------------------------- */
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-header__logo {
+  height: 44px;
+  width: 44px;
+  flex-shrink: 0;
+  display: block;
+  padding: 7px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+.app-header__titles h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.app-header__titles p {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.app-header__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---- Mode chip ---------------------------------------------------------- */
+
+.mode-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  background: var(--surface-2);
+}
+
+.mode-chip--ws {
+  color: var(--c-battery);
+  border-color: color-mix(in srgb, var(--c-battery) 45%, var(--border));
+  background: color-mix(in srgb, var(--c-battery) 10%, var(--surface));
+}
+
+/* ---- Badges ------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.badge--ok {
+  color: var(--tone-ok);
+  background: color-mix(in srgb, var(--tone-ok) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--tone-ok) 30%, transparent);
+}
+.badge--warn {
+  color: var(--tone-warn);
+  background: color-mix(in srgb, var(--tone-warn) 13%, var(--surface));
+  border-color: color-mix(in srgb, var(--tone-warn) 30%, transparent);
+}
+.badge--error {
+  color: var(--tone-error);
+  background: color-mix(in srgb, var(--tone-error) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--tone-error) 30%, transparent);
+}
+.badge--muted {
+  color: var(--tone-muted);
+  background: color-mix(in srgb, var(--tone-muted) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--tone-muted) 28%, transparent);
+}
+
+.badge--pulse .badge__dot {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge--pulse .badge__dot,
+  .banner__spinner {
+    animation: none;
+  }
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+
+.ghost-btn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.ghost-btn:hover {
+  color: var(--text);
+  border-color: var(--text-faint);
+}
+
+.ghost-btn--active {
+  color: var(--tone-error);
+  border-color: color-mix(in srgb, var(--tone-error) 45%, var(--border));
+  background: color-mix(in srgb, var(--tone-error) 8%, var(--surface));
+}
+
+/* ---- Reconnect banner --------------------------------------------------- */
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--tone-warn) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--tone-warn) 35%, var(--border));
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.banner__spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--tone-warn) 40%, transparent);
+  border-top-color: var(--tone-warn);
+  animation: spin 0.8s linear infinite;
+  flex: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Main layout -------------------------------------------------------- */
+
+.app-main {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Site summary tiles — a 2×2 block that stretches to match the power-flow card. */
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  height: 100%;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 18px 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: opacity 0.3s;
+}
+
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent);
+}
+
+.tile--dimmed {
+  opacity: 0.55;
+}
+
+.tile__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tile__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tile__value {
+  margin-top: 8px;
+  font-size: 2rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.tile__sub {
+  margin-top: 2px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tile__spark {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--text-faint);
+}
+
+.tile__spark svg {
+  width: 100%;
+  height: 40px;
+  display: block;
+}
+
+/* Overview: power-flow diagram + summary tiles */
+.overview {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(300px, 1.15fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diagram {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.diagram__head {
+  margin-bottom: 4px;
+}
+
+.diagram__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.flow-base {
+  stroke: var(--border-strong);
+  stroke-width: 2;
+  fill: none;
+}
+
+.flow-pulse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 7 11;
+  animation: flowdash 1s linear infinite;
+}
+
+@keyframes flowdash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.flow-hub {
+  fill: var(--text-faint);
+}
+
+.flow-node__box {
+  fill: var(--surface-2);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.flow-node__label {
+  fill: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flow-node__value {
+  fill: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-node__sub {
+  fill: var(--text-faint);
+  font-size: 10.5px;
+}
+
+.flow-node--dim {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-pulse {
+    animation: none;
+  }
+}
+
+/* Device grid */
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 0.3s, border-color 0.3s;
+}
+
+.card--stale {
+  opacity: 0.6;
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card__kind {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card__name {
+  margin: 3px 0 2px;
+  font-size: 1rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+.card__site {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.card__spark {
+  color: var(--text-faint);
+}
+
+.card__spark svg {
+  width: 100%;
+  height: 48px;
+  display: block;
+}
+
+.card__readings {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px dotted var(--border);
+  padding-bottom: 7px;
+}
+
+.reading:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.reading dt {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.reading dd {
+  margin: 0;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.reading--empty dt {
+  font-style: italic;
+}
+
+.card__spark--btn {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 4px;
+  margin: -4px;
+  width: calc(100% + 8px);
+  cursor: pointer;
+  color: var(--text-faint);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+}
+
+.card__spark--btn:hover {
+  background: var(--surface-2);
+}
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.card__actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- Drill-down modal --------------------------------------------------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: color-mix(in srgb, #000 46%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.modal__panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 22px;
+}
+
+.modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal__head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal__name {
+  margin: 3px 0 2px;
+  font-size: 1.2rem;
+  font-weight: 660;
+  letter-spacing: -0.01em;
+}
+
+.modal__readings {
+  margin: 18px 0 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 6px 20px;
+}
+
+.modal__chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.seg__btn {
+  appearance: none;
+  border: none;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-left: 1px solid var(--border);
+}
+
+.seg__btn:first-child {
+  border-left: none;
+}
+
+.seg__btn--on {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent);
+}
+
+.modal__chart {
+  min-height: 200px;
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 200px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.chart__grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart__zero {
+  stroke: var(--text-faint);
+  stroke-dasharray: 3 3;
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+}
+
+.chart__label {
+  fill: var(--text-faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal__foot {
+  margin-top: 12px;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+.card__seen {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  color: var(--text-muted);
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* ---- Events panel ------------------------------------------------------- */
+
+.events {
+  /* Grid child of .device-grid. Default: full width (safe at 1–2 columns).
+     At ≥1000px the grid is 3 columns and the grid meter sits alone on its row,
+     so the events panel fills the remaining columns beside it. */
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 1040px) {
+  .events {
+    grid-column: 2 / -1;
+  }
+}
+
+.events__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.events__count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.events__empty {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 6px 0 2px;
+}
+
+.events__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px dotted var(--border);
+}
+
+.event:last-child {
+  border-bottom: none;
+}
+
+.event__sev {
+  flex: none;
+  min-width: 84px;
+  justify-content: center;
+  text-transform: capitalize;
+}
+
+.event__msg {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.event__time {
+  color: var(--text-faint);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+
+.app-foot {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+
+@media (max-width: 560px) {
+  .app-header {
+    align-items: flex-start;
+  }
+  .app-header__status {
+    width: 100%;
+  }
+  .tile__value {
+    font-size: 1.7rem;
+  }
+  .flow {
+    grid-template-columns: 1fr;
+  }
+}
