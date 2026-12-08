@@ -1,5 +1,5 @@
 /**
- * DeviceDetail — a drill-down dialog for one device: its live readings plus a
+ * DeviceDetail - a drill-down dialog for one device: its live readings plus a
  * historical chart. With the backend, the chart is served from PostgreSQL over
  * REST with a selectable time window; in mock mode it falls back to the
  * in-memory ring buffer from the live stream.

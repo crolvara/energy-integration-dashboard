@@ -1,5 +1,5 @@
 /**
- * Header — brand, dashboard identity, live connection status, and the
+ * Header - brand, dashboard identity, live connection status, and the
  * outage demo control. The mode chip makes it explicit whether the data is
  * coming from the FastAPI backend or the in-browser mock.
  */

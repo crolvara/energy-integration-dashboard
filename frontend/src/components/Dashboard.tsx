@@ -1,5 +1,5 @@
 /**
- * Dashboard — top-level composition. Owns nothing but a little UI state (which
+ * Dashboard - top-level composition. Owns nothing but a little UI state (which
  * devices the operator has faulted, for correct button labels); all live data
  * comes from `useDeviceStream`.
  */

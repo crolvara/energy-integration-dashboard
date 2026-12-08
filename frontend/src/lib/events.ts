@@ -83,7 +83,7 @@ export class EventEvaluator {
       }
       case 'ev_charger': {
         if (frame.vehicleConnected && !flags.evConn) {
-          events.push(makeEvent(frame.deviceId, 'info', 'ev_connected', 'EV connected — charging started'))
+          events.push(makeEvent(frame.deviceId, 'info', 'ev_connected', 'EV connected - charging started'))
         }
         if (!frame.vehicleConnected && flags.evConn) {
           events.push(makeEvent(frame.deviceId, 'info', 'ev_complete', `EV charging complete (${formatEnergy(flags.lastSession)})`))

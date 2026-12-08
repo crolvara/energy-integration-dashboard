@@ -1,9 +1,9 @@
 """Server-side fleet simulator.
 
 Mirrors the browser `fleet.ts` so the mock and the real backend behave
-identically. In production these numbers would come from hardware — Modbus TCP
+identically. In production these numbers would come from hardware - Modbus TCP
 registers on the inverter and grid meter, a BMS on the battery, a vendor cloud
-API on the EV charger — and be normalised here by the integration layer. The
+API on the EV charger - and be normalised here by the integration layer. The
 frames emitted use the exact camelCase field names the TypeScript client
 expects, so they cross the WebSocket without any translation.
 """
@@ -42,7 +42,7 @@ def _clamp(v: float, lo: float, hi: float) -> float:
 
 def _round(v: float, dp: int = 2) -> float:
     """Half-up rounding, matching JS `Math.round` (Python's built-in `round`
-    is banker's rounding — the mirrored `fleet.ts` must emit identical digits)."""
+    is banker's rounding - the mirrored `fleet.ts` must emit identical digits)."""
     f = 10.0**dp
     return math.floor(v * f + 0.5) / f
 
@@ -109,7 +109,7 @@ class FleetSimulator:
 
         house_load = BASE_HOUSE_LOAD_KW + max(0.0, _jitter(0.6)) + ev_power
 
-        # Battery orchestration — the automation layer in miniature.
+        # Battery orchestration - the automation layer in miniature.
         surplus = solar - house_load
         battery_power = 0.0
         if self.battery_hold:

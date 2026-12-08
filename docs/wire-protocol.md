@@ -1,17 +1,17 @@
 # Wire protocol
 
 The contract between the dashboard and its data source. It is implemented
-twice — by the FastAPI backend (`ws` mode) and by the in-browser mock gateway —
+twice - by the FastAPI backend (`ws` mode) and by the in-browser mock gateway -
 and is **identical in both**, so everything above the transport is shared code.
 
 Two channels:
 
-- **WebSocket** — the live push stream: roster once, then telemetry frames and
+- **WebSocket** - the live push stream: roster once, then telemetry frames and
   operational events as they happen.
-- **REST** — everything that reaches back in time (history, backlog) plus the
+- **REST** - everything that reaches back in time (history, backlog) plus the
   demo control endpoints.
 
-All payload keys are **camelCase on both sides** — Python emits the exact field
+All payload keys are **camelCase on both sides** - Python emits the exact field
 names the TypeScript client expects, so messages cross the wire without any
 translation layer.
 
@@ -20,7 +20,7 @@ translation layer.
 The client only receives; the server only pushes. (The client's `receive` loop
 exists purely to detect disconnect.)
 
-### `roster` — once, immediately after connect
+### `roster` - once, immediately after connect
 
 ```json
 {
@@ -40,7 +40,7 @@ time. It exists so the UI's toggles reflect reality after a page reload or a
 reconnect instead of assuming everything starts in the default position. The
 mock gateway sends the same shape (from its own simulator state).
 
-### `frame` — telemetry, 1 Hz per device
+### `frame` - telemetry, 1 Hz per device
 
 One message per device per tick. The `kind` field discriminates the payload:
 
@@ -53,16 +53,16 @@ One message per device per tick. The `kind` field discriminates the payload:
 
 Conventions:
 
-- `timestamp` — epoch **milliseconds**, producer clock. The client does *not*
+- `timestamp` - epoch **milliseconds**, producer clock. The client does *not*
   use it for staleness (see below); it is informational.
-- `status` — `online | degraded | error`. **`offline` is never sent**: the
+- `status` - `online | degraded | error`. **`offline` is never sent**: the
   client derives it from silence (no frame for > 5 s on its own wall clock).
 - Sign conventions: battery `powerKw` + = charging, − = discharging; grid
   `powerKw` + = import, − = export.
-- A **faulted device sends no frames at all** — its absence, not a message, is
+- A **faulted device sends no frames at all** - its absence, not a message, is
   what the client notices. This mirrors how a dead Modbus link actually fails.
 
-### `event` — edge-triggered operational events
+### `event` - edge-triggered operational events
 
 ```json
 { "type": "event", "event": {
@@ -71,7 +71,7 @@ Conventions:
 } }
 ```
 
-- `severity` — `info | warning | critical`.
+- `severity` - `info | warning | critical`.
 - Events are **edge-triggered**: one threshold crossing produces exactly one
   event, no repeats while the condition holds (see `simulator.md` for rules).
 - **Stable identity:** the backend persists the event first and broadcasts it
@@ -112,13 +112,13 @@ connect()
 
 `onOpen` deliberately waits for **both** the roster and the bootstrap fetches,
 so the UI opens fully populated (sparklines pre-filled, event log back-filled)
-regardless of which finishes first — there is no race. Both fetches are
+regardless of which finishes first - there is no race. Both fetches are
 best-effort: on failure they resolve to empty collections and the dashboard
 still opens.
 
 Frames that arrive between the socket opening and `onOpen` are dropped by the
 reducer (unknown device ids on first load) or applied to existing state (on
-reconnect) — both are safe.
+reconnect) - both are safe.
 
 ## Validation
 

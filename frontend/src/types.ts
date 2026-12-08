@@ -2,7 +2,7 @@
  * Domain model for the energy device fleet.
  *
  * Every physical asset (inverter, battery, EV charger, grid meter) is an
- * "external system" that, in production, speaks its own dialect — Modbus TCP
+ * "external system" that, in production, speaks its own dialect - Modbus TCP
  * registers for inverters/meters, vendor REST/cloud APIs for chargers, etc.
  * The integration layer normalises all of that into the single `Telemetry`
  * shape below, which is what the UI consumes.
@@ -104,7 +104,7 @@ export type ConnectionState =
 export type Severity = 'info' | 'warning' | 'critical'
 
 /**
- * An operational event raised by the automation layer — a device fault, a
+ * An operational event raised by the automation layer - a device fault, a
  * threshold breach, or a lifecycle change (EV connected, battery full, …).
  * Edge-triggered, so one crossing produces exactly one event.
  */

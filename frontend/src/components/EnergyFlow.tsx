@@ -1,5 +1,5 @@
 /**
- * EnergyFlow — the at-a-glance site summary. Four headline tiles derived from
+ * EnergyFlow - the at-a-glance site summary. Four headline tiles derived from
  * the live telemetry: solar production, battery state, grid exchange, EV load.
  * The detail (voltage, temperature, faults, last-seen) lives in the cards below.
  */
@@ -13,7 +13,7 @@ import {
 import type { DeviceView } from '../hooks/useDeviceStream'
 import { StatTile } from './StatTile'
 
-const PLACEHOLDER = '—'
+const PLACEHOLDER = '-'
 
 export function EnergyFlow({ devices }: { devices: readonly DeviceView[] }) {
   const inverterView = findByKind(devices, 'inverter')

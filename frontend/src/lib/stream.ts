@@ -54,7 +54,7 @@ export interface StreamHandle {
  * How long `simulateOutage()` keeps the backend "unreachable". Both transports
  * refuse (re)connections inside this window, so the demo exercises the real
  * client paths: growing backoff (attempts at ~1s/3s/7s), the staleness flip to
- * Offline at 5s, and — with the backend — the event backlog back-fill on
+ * Offline at 5s, and - with the backend - the event backlog back-fill on
  * recovery. 7s is tuned so the third retry is the one that succeeds.
  */
 export const SIMULATED_OUTAGE_MS = 7_000

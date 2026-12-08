@@ -1,5 +1,5 @@
 /**
- * useDeviceStream — the single source of live fleet state for the UI.
+ * useDeviceStream - the single source of live fleet state for the UI.
  *
  * Responsibilities, all the things a real streaming client has to get right:
  *   1. Own the connection lifecycle (connecting → open → reconnecting → …).
@@ -7,7 +7,7 @@
  *   3. Fold the telemetry stream into a per-device view + a short history ring
  *      for sparklines.
  *   4. Detect staleness on a wall clock: a device that stops reporting is shown
- *      as `offline` even though no "offline" frame ever arrives — this is how
+ *      as `offline` even though no "offline" frame ever arrives - this is how
  *      you notice a dead Modbus link in the field.
  *
  * It talks only to the `EnergyClient` interface, so it's identical whether the
@@ -41,7 +41,7 @@ interface DeviceRuntime {
   readonly history: readonly number[]
   /**
    * Epoch ms (client clock) when the last frame *arrived*; 0 = not seen yet.
-   * Receive time, not the frame's own timestamp — staleness must not depend
+   * Receive time, not the frame's own timestamp - staleness must not depend
    * on the device/server clock agreeing with ours.
    */
   readonly lastSeen: number
@@ -131,7 +131,7 @@ function reducer(state: StreamState, action: Action): StreamState {
     case 'frame': {
       const { frame } = action
       const rt = state.devices[frame.deviceId]
-      if (!rt) return state // frame for an unknown device — ignore
+      if (!rt) return state // frame for an unknown device - ignore
       return {
         ...state,
         devices: {
@@ -185,7 +185,7 @@ export interface DeviceStreamResult {
   readonly controls: ControlSnapshot | null
   readonly reconnect: ReconnectInfo | null
   readonly lastReason: string | null
-  /** Wall-clock now, ticking each second — exported so views can format "ago". */
+  /** Wall-clock now, ticking each second - exported so views can format "ago". */
   readonly now: number
   readonly simulateOutage: () => void
   readonly toggleFault: (deviceId: string) => void

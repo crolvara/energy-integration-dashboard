@@ -1,5 +1,5 @@
 /**
- * useDeviceHistory — fetch a device's historical series from the backend for
+ * useDeviceHistory - fetch a device's historical series from the backend for
  * the drill-down chart. Only meaningful with the WebSocket/REST backend; in
  * mock mode it reports `unavailable` so the caller falls back to the in-memory
  * ring buffer it already has from the live stream.

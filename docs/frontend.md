@@ -32,7 +32,7 @@ type Telemetry =
 ```
 
 Consumers (`primaryMetric`, `deviceReadings`, `kindValueFormatter`, …) switch
-over `kind` **exhaustively, with no `default`** — adding a fifth device kind is
+over `kind` **exhaustively, with no `default`** - adding a fifth device kind is
 a compile error until every consumer handles it. `TelemetryOf<K>` +
 `selectors.ts` give typed narrowing without casts scattered around the UI.
 
@@ -52,20 +52,20 @@ interface EnergyClient {
 
 `createClient()` picks the implementation from `VITE_TRANSPORT` at build time:
 
-- **`WsClient`** — WebSocket for the stream, REST for bootstrap + controls.
+- **`WsClient`** - WebSocket for the stream, REST for bootstrap + controls.
   On connect it runs the two bootstrap fetches (`/api/telemetry/recent`,
   `/api/events`) in parallel with the socket handshake and calls
   `onOpen(devices, { seed, events, controls })` only when everything is in.
-- **mock** — delegates to the singleton `EnergyGateway`
+- **mock** - delegates to the singleton `EnergyGateway`
   (see [simulator.md](simulator.md)), which emulates the same contract
   in-browser, including handshake latency and the outage window.
 
 `StreamSnapshot` is the "initial state" half of the contract: history seed for
 sparklines, persisted event backlog, and the control/fault positions. The live
-messages are the delta half. *Snapshot + deltas* is the core pattern here —
+messages are the delta half. *Snapshot + deltas* is the core pattern here -
 see [patterns.md](patterns.md).
 
-## `useDeviceStream` — the heart of the app
+## `useDeviceStream` - the heart of the app
 
 A `useReducer` state machine folding the stream into UI-ready state.
 
@@ -73,30 +73,30 @@ A `useReducer` state machine folding the stream into UI-ready state.
 
 **Responsibilities:**
 
-1. **Connection lifecycle** — `connecting → open → (closed → reconnecting →
+1. **Connection lifecycle** - `connecting → open → (closed → reconnecting →
    open)*`. Runs in one effect, fully self-cleaning (guards against dispatch
    after dispose; StrictMode double-mount safe).
-2. **Reconnect with capped exponential backoff** — 1 s → 2 s → 4 s → 8 s,
+2. **Reconnect with capped exponential backoff** - 1 s → 2 s → 4 s → 8 s,
    capped at 10 s; the attempt counter resets on a successful open. The next
    retry deadline is exported so the UI can render a live countdown.
-3. **Folding frames** — per device: latest frame, a 48-sample ring buffer of
+3. **Folding frames** - per device: latest frame, a 48-sample ring buffer of
    the primary metric (sparklines), and `lastSeen`.
-4. **Staleness → `offline`** — a device with no frame for **5 s** is presented
+4. **Staleness → `offline`** - a device with no frame for **5 s** is presented
    as `offline`. Measured with **client receive time** (`Date.now()` at frame
    arrival), *not* the frame's own timestamp, so clock skew between server and
    browser cannot fake an outage. No "offline" message exists on the wire.
-5. **Event log** — newest-first, capped at 60. On every `open`, the snapshot
+5. **Event log** - newest-first, capped at 60. On every `open`, the snapshot
    backlog is merged with what's already on screen, deduped by the stable
-   `db-<row>` ids, re-sorted, re-capped — so a reconnect back-fills anything
+   `db-<row>` ids, re-sorted, re-capped - so a reconnect back-fills anything
    missed during the gap.
-6. **Control snapshot** — exposed as `controls`; the Dashboard re-syncs its
+6. **Control snapshot** - exposed as `controls`; the Dashboard re-syncs its
    optimistic toggle state from it on every (re)connect.
 
 The hook returns `DeviceView[]` (info + latest + history + effective status),
 the event list, connection state, reconnect info, `now` (a 1 Hz wall-clock tick
 shared by all "x seconds ago" labels), and the three control callbacks.
 
-## `useDeviceHistory` — the REST read
+## `useDeviceHistory` - the REST read
 
 Classic fetch-on-change hook for the drill-down chart: aborts in-flight
 requests on re-run (`AbortController`), ignores abort errors, reports
@@ -118,15 +118,15 @@ and the one REST read is small enough that a dependency isn't warranted.
 | `DeviceDetail` | Drill-down dialog: readings + history chart (PostgreSQL via REST in ws mode, live ring in mock), window switcher 1/3/8 min |
 | `EventsPanel` | Severity-coded live event log |
 | `Sparkline` / `HistoryChart` | Dependency-free inline SVG charts; zero baseline for signed series |
-| `StatusBadges` | Status/connection badges — text + colour, never colour alone |
+| `StatusBadges` | Status/connection badges - text + colour, never colour alone |
 
 ## SVG conventions
 
 - Colour goes in via CSS `color` on the `<svg>` (`style={{ color }}`) and is
-  referenced with **`currentColor`** — CSS custom properties do **not** resolve
+  referenced with **`currentColor`** - CSS custom properties do **not** resolve
   inside SVG *presentation attributes* (`fill="var(--x)"` silently fails);
   inline `style` is the other safe channel.
-- Gradient ids come from `useId()` — unique per instance, no collisions when
+- Gradient ids come from `useId()` - unique per instance, no collisions when
   multiple sparklines render on the page.
 
 ## Styling & design language
@@ -136,11 +136,11 @@ and the one REST read is small enough that a dependency isn't warranted.
   `--c-grid`, `--c-ev`, `--c-load`), surfaces, borders, text tiers.
 - **Light + dark** via `prefers-color-scheme`, both first-class; the dark
   palette re-tunes the energy colours for contrast.
-- **Responsive** — CSS Grid collapsing to one column on narrow screens;
+- **Responsive** - CSS Grid collapsing to one column on narrow screens;
   nothing overflows horizontally.
-- **No layout shift from live data** — numbers use `tabular-nums`; values
+- **No layout shift from live data** - numbers use `tabular-nums`; values
   update in place.
-- Formatting is centralised in `lib/format.ts` (kW, kWh, %, °C, Hz, "ago") —
+- Formatting is centralised in `lib/format.ts` (kW, kWh, %, °C, Hz, "ago") -
   never inline in components.
 
 ## Accessibility

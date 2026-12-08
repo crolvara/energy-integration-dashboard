@@ -95,7 +95,7 @@ async def _emit_event(app: FastAPI, event: dict) -> None:
     """Persist an event, then fan it out to all clients.
 
     The broadcast reuses the database row id (`db-<id>`) so the same event has
-    the same identity over the stream and over `GET /api/events` — that is what
+    the same identity over the stream and over `GET /api/events` - that is what
     lets the client dedupe when it merges the backlog on reconnect.
     """
     try:

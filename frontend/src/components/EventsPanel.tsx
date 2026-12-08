@@ -1,5 +1,5 @@
 /**
- * EventsPanel — a live log of operational events raised by the automation
+ * EventsPanel - a live log of operational events raised by the automation
  * layer (faults, threshold breaches, EV/battery lifecycle, control actions).
  * Newest first, severity colour-coded and labelled.
  */

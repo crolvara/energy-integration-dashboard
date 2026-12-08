@@ -1,5 +1,5 @@
 /* =========================================================================
-   Energy Integration Dashboard — design system
+   Energy Integration Dashboard - design system
    Tokens first, then layout. Light + dark via prefers-color-scheme.
    Brand: ink #1B1B1B, solar accent #E8492B, muted #8A8A8A.
    ========================================================================= */
@@ -298,7 +298,7 @@ button {
   gap: 24px;
 }
 
-/* Site summary tiles — a 2×2 block that stretches to match the power-flow card. */
+/* Site summary tiles - a 2×2 block that stretches to match the power-flow card. */
 .flow {
   display: grid;
   grid-template-columns: 1fr 1fr;

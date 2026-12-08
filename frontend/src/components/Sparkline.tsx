@@ -1,5 +1,5 @@
 /**
- * Sparkline — a dependency-free inline SVG trend line.
+ * Sparkline - a dependency-free inline SVG trend line.
  *
  * Auto-scales to the data range. When the series crosses zero (e.g. battery or
  * grid power, which can be negative), it draws a faint zero baseline so the
@@ -7,7 +7,7 @@
  *
  * Colour is applied via the SVG's CSS `color` and referenced with
  * `currentColor`, so callers can pass a CSS custom property (`var(--c-solar)`)
- * — which would not resolve as a raw SVG presentation attribute. The gradient
+ * - which would not resolve as a raw SVG presentation attribute. The gradient
  * id is per-instance (`useId`) to avoid collisions between sparklines.
  */
 

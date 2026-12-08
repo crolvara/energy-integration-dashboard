@@ -1,6 +1,6 @@
 # Documentation
 
-Detailed documentation for the **Energy Integration Dashboard** — a full-stack,
+Detailed documentation for the **Energy Integration Dashboard** - a full-stack,
 real-time monitoring & orchestration project modelling the integration/automation
 layer between field energy devices and their operators.
 
@@ -24,7 +24,7 @@ design patterns the codebase is built on.
 
 - **New to the project?** `architecture.md` → `wire-protocol.md`, then whichever
   side you're touching.
-- **Changing simulator or event logic?** `simulator.md` first — note the
+- **Changing simulator or event logic?** `simulator.md` first - note the
   **dual-port rule** (every behavioural change lands in both the TypeScript and
   the Python twin).
 - **Reviewing design decisions?** `patterns.md` collects them in one place,

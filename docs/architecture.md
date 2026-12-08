@@ -7,7 +7,7 @@ residential energy: four field devices (solar inverter, home battery, EV
 charger, grid meter) that in production would speak different protocols
 (Modbus TCP registers, a BMS, a vendor cloud API) are normalised into a single
 telemetry model, persisted as a time series, evaluated for operational events,
-and streamed live to an operator dashboard — which can also send control
+and streamed live to an operator dashboard - which can also send control
 commands back down.
 
 ```
@@ -70,7 +70,7 @@ controls:   components ─▶ useDeviceStream ─▶ EnergyClient ─▶ backend
 - **All live-stream logic lives in one hook** (`useDeviceStream`): connection
   lifecycle, exponential backoff, per-device state folding, sparkline ring
   buffers, staleness detection, event log merging.
-- **The hook talks only to the `EnergyClient` interface** — it cannot tell
+- **The hook talks only to the `EnergyClient` interface** - it cannot tell
   whether frames come from the FastAPI backend or the in-browser simulator.
 
 ## Run modes
@@ -82,7 +82,7 @@ controls:   components ─▶ useDeviceStream ─▶ EnergyClient ─▶ backend
 
 The transport is fixed at build time by `VITE_TRANSPORT` (see
 `frontend/.env.example` and `.env.ws`; `vite --mode ws` loads the latter).
-Everything above the transport — hook, components, formatting — is byte-for-byte
+Everything above the transport - hook, components, formatting - is byte-for-byte
 the same code in both modes.
 
 ## The dual-port rule
@@ -102,18 +102,18 @@ contract identical in both modes.
 
 ## Why the demo is one process (and what a real platform adds)
 
-The shape here — ingest → normalise → persist + broadcast, live view over a
-push stream, history over REST — **is** the production shape. What scale adds
+The shape here - ingest → normalise → persist + broadcast, live view over a
+push stream, history over REST - **is** the production shape. What scale adds
 is separation, with a message broker in the middle:
 
 | Concern | This demo | Real platform |
 | --- | --- | --- |
 | Ingestion | in-process 1 Hz simulator | gateway/poller services, one per protocol |
-| Distribution | direct calls in the tick loop | Kafka / NATS / MQTT — buffering, replay, fan-out |
+| Distribution | direct calls in the tick loop | Kafka / NATS / MQTT - buffering, replay, fan-out |
 | WS fan-out | in-memory set, one instance | pub/sub across N API instances |
 | Time series | plain PostgreSQL table | TimescaleDB / partitioning, downsampling, retention |
 | DB down | frame dropped (logged, best-effort) | broker buffers, at-least-once delivery |
 | Command path | fire-and-forget | auth, audit, acknowledgement, idempotency, interlocks |
 
 Replacing the simulator with real Modbus/vendor pollers touches nothing
-downstream of the normalise step — that seam is the point of the design.
+downstream of the normalise step - that seam is the point of the design.

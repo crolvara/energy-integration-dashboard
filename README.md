@@ -3,7 +3,7 @@
 [![CI](https://github.com/crolvara/energy-integration-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/crolvara/energy-integration-dashboard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A real-time monitoring & orchestration dashboard for a residential energy site —
+A real-time monitoring & orchestration dashboard for a residential energy site -
 a compact model of the **integration and automation layer** that sits between an
 energy provider's field devices (solar inverters, home batteries, EV chargers,
 grid meters) and the people who operate them.
@@ -13,9 +13,9 @@ grid meters) and the people who operate them.
 Devices speak different protocols in the field (Modbus TCP on the inverter and
 meter, a BMS on the battery, a vendor cloud API on the charger). The backend
 **normalises** them into one telemetry model, **persists** the time series, and
-**streams** it live to the UI over WebSocket. A small orchestration rule — solar
+**streams** it live to the UI over WebSocket. A small orchestration rule - solar
 surplus charges the battery before exporting to the grid, a deficit discharges
-it before importing — stands in for the "automation" half of the layer.
+it before importing - stands in for the "automation" half of the layer.
 
 > Built as a focused, self-contained project. Every part is meant to be read
 > and explained, not hidden behind a framework.
@@ -24,7 +24,7 @@ Deeper documentation lives in [`docs/`](docs/README.md): architecture, the
 wire protocol, frontend & backend internals, the simulator model, and a
 catalog of the [design patterns](docs/patterns.md) the codebase is built on.
 
-> **Try it without a backend:** `npm run setup && npm run dev:mock` — the same UI
+> **Try it without a backend:** `npm run setup && npm run dev:mock` - the same UI
 > against an in-browser simulator, no Docker and no database.
 > [Full instructions ↓](#running-it)
 
@@ -45,8 +45,8 @@ catalog of the [design patterns](docs/patterns.md) the codebase is built on.
 The frontend is written against a single `EnergyClient` interface. Two
 implementations satisfy it:
 
-- **WebSocket client** — talks to the FastAPI backend (default in `dev:ws`).
-- **In-browser mock** — runs the same physics client-side, zero backend
+- **WebSocket client** - talks to the FastAPI backend (default in `dev:ws`).
+- **In-browser mock** - runs the same physics client-side, zero backend
   (default in `dev`), so the UI always has something to show.
 
 Swapping the data source is a one-line change; the reconnect, staleness and
@@ -57,8 +57,8 @@ rendering logic above it never knows the difference.
 The **shape** of the flow here is the production shape: ingest telemetry,
 persist and broadcast it in parallel, serve the live view over a push stream and
 history over REST. That part doesn't change at scale. What changes is that the
-pieces — which this demo deliberately fuses into one FastAPI process so every
-line stays readable — get pulled apart, with a message broker in the middle:
+pieces - which this demo deliberately fuses into one FastAPI process so every
+line stays readable - get pulled apart, with a message broker in the middle:
 
 ```
  Device gateways / pollers        one per protocol: Modbus TCP, vendor REST, MQTT, BMS
@@ -78,7 +78,7 @@ line stays readable — get pulled apart, with a message broker in the middle:
 | Concern | This demo (single process) | Real platform |
 | --- | --- | --- |
 | **Ingestion** | in-process 1 Hz simulator | separate gateway/poller services, one per protocol |
-| **Distribution** | direct call inside the loop | a **broker** in the middle — decouples ingest from serving, buffers, replays |
+| **Distribution** | direct call inside the loop | a **broker** in the middle - decouples ingest from serving, buffers, replays |
 | **WS fan-out** | in-memory connection set, one instance | pub/sub so a frame ingested on instance A reaches a client on instance B |
 | **Time series** | plain PostgreSQL table | TimescaleDB / partitioned hypertables, downsampling, retention |
 | **DB unavailable** | frame is dropped (best-effort persist) | broker buffers; at-least-once delivery |
@@ -95,7 +95,7 @@ standing up a broker cluster that adds no clarity.
 
 ### Everything at once (recommended)
 
-From the repo root — one command starts PostgreSQL, the FastAPI backend, and the
+From the repo root - one command starts PostgreSQL, the FastAPI backend, and the
 frontend (pointed at the backend), and one `Ctrl+C` stops them all:
 
 ```bash
@@ -138,22 +138,22 @@ curl -X POST localhost:8000/api/controls/fault/inv-1   # toggle a device fault
 
 ## Features
 
-- **Live power-flow diagram** — an animated schematic (Solar · Grid · Battery ·
+- **Live power-flow diagram** - an animated schematic (Solar · Grid · Battery ·
   Home) whose edges flow in the real direction of power and thicken with
   magnitude; home consumption is derived from the energy balance.
-- **Site summary tiles** — solar, battery, grid and EV headline metrics with
+- **Site summary tiles** - solar, battery, grid and EV headline metrics with
   sparklines.
-- **Device cards** — per-device readings, live status and a sparkline; click a
+- **Device cards** - per-device readings, live status and a sparkline; click a
   card (or *History*) for the drill-down.
-- **Historical drill-down** — a dialog with a larger time-series chart served
+- **Historical drill-down** - a dialog with a larger time-series chart served
   from PostgreSQL over REST, with a selectable time window (1 / 3 / 8 min). In
   mock mode it falls back to the in-browser buffer.
-- **Events panel** — a live, severity-coded log of operational events (faults,
+- **Events panel** - a live, severity-coded log of operational events (faults,
   battery full / low, grid frequency, EV lifecycle, control actions), raised
   edge-triggered by the automation layer and persisted to PostgreSQL. The
   persisted backlog is reloaded on connect, so the log survives a page reload
   and back-fills anything missed during a disconnect.
-- **Bidirectional control** — send commands back to a device: pause/resume EV
+- **Bidirectional control** - send commands back to a device: pause/resume EV
   charging, hold/auto the battery. The command flows UI → backend → simulator and
   the effect appears in the live telemetry within a tick.
 
@@ -161,17 +161,17 @@ curl -X POST localhost:8000/api/controls/fault/inv-1   # toggle a device fault
 
 The interactive controls make the interesting behaviours happen on demand:
 
-- **Simulate outage** (header) — makes the backend unreachable for ~7 seconds:
+- **Simulate outage** (header) - makes the backend unreachable for ~7 seconds:
   the connection drops and every reconnect attempt is refused until the window
   passes. Watch the full failure story play out: exponential backoff with a live
   countdown (attempts at ~1s / 3s / 7s), last known values kept on screen,
   devices flipping to **Offline** via staleness at the 5-second mark, then a
-  clean recovery — with the backend, the event log back-fills anything missed.
-- **Inject fault** (per device card) — the device stops reporting. After a few
+  clean recovery - with the backend, the event log back-fills anything missed.
+- **Inject fault** (per device card) - the device stops reporting. After a few
   seconds the client's *staleness detection* flips it to **Offline** on the wall
-  clock, even though no "offline" message ever arrives — exactly how you notice a
+  clock, even though no "offline" message ever arrives - exactly how you notice a
   dead field link in production. It also raises a `critical` event.
-- **Pause charging / Hold battery** (EV and battery cards) — steer the automation
+- **Pause charging / Hold battery** (EV and battery cards) - steer the automation
   layer live; watch the power-flow diagram and grid exchange respond.
 
 ---
@@ -181,7 +181,7 @@ The interactive controls make the interesting behaviours happen on demand:
 ```
 frontend/
   src/
-    types.ts               Domain model — telemetry as a discriminated union
+    types.ts               Domain model - telemetry as a discriminated union
     lib/
       stream.ts            The EnergyClient / callbacks contract
       client.ts            Transport selection: mock vs WebSocket
@@ -214,13 +214,13 @@ docker-compose.yml         PostgreSQL + backend
 
 - **Discriminated union for telemetry.** Every consumer handles each device kind
   exhaustively; adding a device type is a compile error until it's handled.
-- **Validate at the boundary.** Nothing trusts the network — incoming frames are
+- **Validate at the boundary.** Nothing trusts the network - incoming frames are
   parsed into typed values (or dropped) by hand-written guards, no schema library.
 - **A push stream, not request/response.** Energy telemetry is continuous, so the
-  data layer is a subscription with reconnect + staleness — the right tool here
+  data layer is a subscription with reconnect + staleness - the right tool here
   rather than a request-cache library.
 - **Staleness on a wall clock.** "Offline" is derived by the client from silence,
-  not signalled by the device — the only way to catch a link that simply died.
+  not signalled by the device - the only way to catch a link that simply died.
 - **Dependency-light frontend.** Only `react`/`react-dom` at runtime; charts are
   hand-rolled SVG. Less to audit, everything explainable.
 - **TypeScript strict**, including `noUncheckedIndexedAccess` and

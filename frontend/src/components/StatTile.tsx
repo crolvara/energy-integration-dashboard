@@ -1,5 +1,5 @@
 /**
- * StatTile — one headline metric of the site summary: a big value, a caption,
+ * StatTile - one headline metric of the site summary: a big value, a caption,
  * an accent colour, and an optional sparkline of recent history.
  */
 

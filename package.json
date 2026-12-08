@@ -2,7 +2,7 @@
   "name": "energy-integration-dashboard",
   "private": true,
   "version": "0.1.0",
-  "description": "Energy Integration Dashboard — full stack (React + FastAPI + PostgreSQL)",
+  "description": "Energy Integration Dashboard - full stack (React + FastAPI + PostgreSQL)",
   "scripts": {
     "dev": "concurrently -k -n backend,frontend -c cyan,green \"docker compose up --build\" \"npm --prefix frontend run dev:ws\"",
     "dev:mock": "npm --prefix frontend run dev",

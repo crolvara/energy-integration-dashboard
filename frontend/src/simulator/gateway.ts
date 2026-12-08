@@ -1,5 +1,5 @@
 /**
- * EnergyGateway — a mock streaming transport that behaves like the real thing.
+ * EnergyGateway - a mock streaming transport that behaves like the real thing.
  *
  * The production dashboard would connect to a WebSocket (or SSE) endpoint
  * exposed by the integration layer. We don't have that backend here, so this
@@ -7,9 +7,9 @@
  * `onOpen` with the device roster, then a stream of `onFrame` telemetry, and an
  * `onClose` when the link drops. The `useDeviceStream` hook is written against
  * this contract and would need only its transport swapped to talk to a real
- * `new WebSocket(url)` — the reconnect/staleness logic above it stays identical.
+ * `new WebSocket(url)` - the reconnect/staleness logic above it stays identical.
  *
- * It also exposes two *demo controls* — `triggerOutage()` and `injectFault()` —
+ * It also exposes two *demo controls* - `triggerOutage()` and `injectFault()` -
  * so the connection-loss and device-fault edge states can be shown deliberately
  * during a walkthrough instead of waited for.
  */
@@ -24,7 +24,7 @@ import {
 } from '../lib/stream'
 import type { DeviceCommand, FleetEvent } from '../types'
 
-const TICK_MS = 1000 // 1 Hz telemetry — realistic for energy metering
+const TICK_MS = 1000 // 1 Hz telemetry - realistic for energy metering
 const HANDSHAKE_MS = 350 // simulated connection setup latency
 
 interface Connection {

@@ -1,5 +1,5 @@
 /**
- * DeviceCard — full detail for a single device: identity, live status,
+ * DeviceCard - full detail for a single device: identity, live status,
  * a sparkline of its primary metric, its individual readings, and when it was
  * last seen. The "fault" toggle is a demo control that makes the device stop
  * reporting so the stale → offline handling can be shown deliberately.
@@ -78,7 +78,7 @@ export function DeviceCard({
         ) : (
           <div className="reading reading--empty">
             <dt>Awaiting telemetry…</dt>
-            <dd>—</dd>
+            <dd>-</dd>
           </div>
         )}
       </dl>

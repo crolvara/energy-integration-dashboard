@@ -1,5 +1,5 @@
 /**
- * EnergyFlowDiagram — a live power-flow schematic of the site.
+ * EnergyFlowDiagram - a live power-flow schematic of the site.
  *
  * Four endpoints (Solar, Grid, Battery, Home) connect to a central junction.
  * Each edge animates in the *direction power is actually flowing* and thickens
@@ -7,7 +7,7 @@
  * glance: solar splitting between the house, the battery and the grid; the
  * battery charging or discharging; the grid importing or exporting.
  *
- * Home consumption isn't sent directly by any device — it's derived from the
+ * Home consumption isn't sent directly by any device - it's derived from the
  * energy balance (home = solar − battery + grid), which is exactly how a real
  * meter-less consumption figure is computed.
  */
@@ -154,7 +154,7 @@ export function EnergyFlowDiagram({ devices }: { devices: readonly DeviceView[] 
           cx={BATTERY.x}
           cy={BATTERY.y}
           label="Battery"
-          value={battery ? formatPercent(battery.soc) : '—'}
+          value={battery ? formatPercent(battery.soc) : '-'}
           sub={batterySub}
           color="var(--c-battery)"
           dimmed={batteryView?.stale ?? false}

@@ -1,5 +1,5 @@
 /**
- * Brand mark — a solar array drawn as a triangle sliced into three ascending
+ * Brand mark - a solar array drawn as a triangle sliced into three ascending
  * rows: the apex row in the solar accent, the two below in ink. Inline SVG
  * rather than a raster asset so it stays sharp and follows the theme through
  * `currentColor` (see also public/favicon.svg, the same mark for the tab).
@@ -18,7 +18,7 @@ export function Logo({ className }: LogoProps) {
       aria-label="Energy Integration Dashboard"
       focusable="false"
     >
-      {/* Apex row — production. Accent is applied via `color` so the fill can
+      {/* Apex row - production. Accent is applied via `color` so the fill can
           stay `currentColor`; CSS custom properties do not resolve as SVG
           presentation attributes. */}
       <path

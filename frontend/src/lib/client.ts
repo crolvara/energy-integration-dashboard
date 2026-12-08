@@ -1,13 +1,13 @@
 /**
  * Transport selection: one `EnergyClient`, two implementations.
  *
- *  - MockClient  — drives the in-browser FleetSimulator. Zero dependencies,
+ *  - MockClient  - drives the in-browser FleetSimulator. Zero dependencies,
  *                  always works, used by default so `npm run dev` needs nothing.
- *  - WsClient    — talks to the FastAPI backend: a WebSocket for the live
+ *  - WsClient    - talks to the FastAPI backend: a WebSocket for the live
  *                  stream, REST for the history seed and demo controls.
  *
  * `createClient()` picks one from `VITE_TRANSPORT` at build time. The hook above
- * both is identical either way — swapping the data source is a one-line change.
+ * both is identical either way - swapping the data source is a one-line change.
  */
 
 import { gateway } from '../simulator/gateway'
@@ -50,7 +50,7 @@ async function fetchSeed(signal: AbortSignal): Promise<HistorySeed> {
     }
     return seed
   } catch {
-    return {} // network/abort — degrade gracefully to an empty seed
+    return {} // network/abort - degrade gracefully to an empty seed
   }
 }
 
@@ -68,7 +68,7 @@ async function fetchEvents(signal: AbortSignal): Promise<readonly FleetEvent[]> 
     }
     return events
   } catch {
-    return [] // network/abort — the panel just starts empty
+    return [] // network/abort - the panel just starts empty
   }
 }
 
@@ -79,7 +79,7 @@ class WsClient implements EnergyClient {
   private outageUntil = 0
 
   connect(cb: StreamCallbacks): StreamHandle {
-    // Inside a simulated outage the connection is "refused" after a beat —
+    // Inside a simulated outage the connection is "refused" after a beat -
     // the reconnect/backoff machinery above reacts exactly as it would to a
     // real dead backend; it cannot tell the difference.
     if (Date.now() < this.outageUntil) {

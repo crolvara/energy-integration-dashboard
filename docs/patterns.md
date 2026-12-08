@@ -1,12 +1,12 @@
 # Patterns
 
-The design patterns this codebase is built on — each with where it lives, why
+The design patterns this codebase is built on - each with where it lives, why
 it's there, and what it trades away. These are the decisions worth defending
 in a code review.
 
 ---
 
-## 1. Transport abstraction — one interface, two implementations
+## 1. Transport abstraction - one interface, two implementations
 
 **Where:** `lib/stream.ts` (`EnergyClient`), `lib/client.ts` (WsClient · mock).
 
@@ -15,20 +15,20 @@ The entire app is written against a four-method interface: `connect`,
 implementation: real WebSocket + REST, or an in-browser simulator emulating the
 identical contract (handshake latency, outage semantics and all).
 
-**Why:** the UI, hook and reducer are *provably* transport-agnostic — mock mode
+**Why:** the UI, hook and reducer are *provably* transport-agnostic - mock mode
 isn't a second code path to maintain, it's the same path with a different
 plug. It also means the demo always works, backend or not.
 
 **Trade-off:** the mock must faithfully emulate the contract (see dual-port
-rule) — a lazy mock would rot into a lie.
+rule) - a lazy mock would rot into a lie.
 
-## 2. The dual-port rule — mirrored logic, enforced by convention
+## 2. The dual-port rule - mirrored logic, enforced by convention
 
 **Where:** `simulator/fleet.ts` ↔ `app/fleet.py`; `lib/events.ts` ↔
 `app/events.py`.
 
 Physics and event rules exist in TypeScript *and* Python. Any behavioural
-change lands in both twins in the same change set — same constants, same field
+change lands in both twins in the same change set - same constants, same field
 names, even the same rounding (`_round()` in Python reimplements JS
 `Math.round` half-up semantics because Python's `round` is banker's).
 
@@ -42,8 +42,8 @@ replaced by contract tests against the one real implementation.
 **Where:** `StreamSnapshot` in `lib/stream.ts`; roster handling in
 `useDeviceStream`; `_control_snapshot()` in `main.py`.
 
-A (re)connect delivers *state* — device roster, sparkline seed, persisted
-event backlog, control positions — then the stream delivers *changes* (frames,
+A (re)connect delivers *state* - device roster, sparkline seed, persisted
+event backlog, control positions - then the stream delivers *changes* (frames,
 events). The client merges snapshot into whatever it already has, then applies
 deltas.
 
@@ -52,7 +52,7 @@ Kafka compacted topic + tail, or a market-data book snapshot + incremental
 feed). It's what makes reloads and reconnects invisible: nothing starts empty
 and nothing is double-counted.
 
-**Corollary — stable identity:** merging requires dedupe, and dedupe requires
+**Corollary - stable identity:** merging requires dedupe, and dedupe requires
 identity. The backend persists an event first and broadcasts it under its DB
 row id (`db-<row>`), the same id REST returns. One decision, and the merge is
 a `Map` keyed by id.
@@ -75,7 +75,7 @@ plain immutable updates.
 **Where:** `useDeviceStream.ts` (`STALE_MS`, `lastSeen`); simulators drop
 frames for faulted devices.
 
-`offline` is never sent — it is *derived* from silence: no frame for 5 s ⇒
+`offline` is never sent - it is *derived* from silence: no frame for 5 s ⇒
 present the device as offline. A faulted device simply stops reporting, which
 is exactly how a dead Modbus link fails in the field. `lastSeen` is stamped
 with **client receive time**, not the frame's own timestamp, so server/browser
@@ -91,16 +91,16 @@ a dead device means waiting forever.
 Everything off the wire is `unknown` until a hand-written guard proves its
 shape: types checked, numbers finite, enums whitelisted, unknown `kind`
 rejected. Malformed input is dropped (logged in dev), never propagated.
-Downstream code never defends — it works with `Telemetry`, not `any`.
+Downstream code never defends - it works with `Telemetry`, not `any`.
 
 **Why hand-written, not a schema library:** ~150 lines, zero dependencies,
 every check explicit and steppable. In a bigger system this is Zod with shared
-schemas — the *placement* (one choke point at the boundary) is the pattern,
+schemas - the *placement* (one choke point at the boundary) is the pattern,
 not the tool.
 
 ## 7. Exhaustiveness as a design tool
 
-**Where:** every `switch` over `Telemetry['kind']` — `format.ts`,
+**Where:** every `switch` over `Telemetry['kind']` - `format.ts`,
 `deviceViz.ts`, `validate.ts`, evaluators.
 
 Discriminated union + `switch` with **no `default`** + strict mode ⇒ adding a
@@ -119,13 +119,13 @@ holds, re-arm on recovery.
 would page every second). Edge-triggering is the standard alarm pattern
 (SCADA, Prometheus `ALERTS` transitions) in fifteen lines.
 
-## 9. Reconnect with capped exponential backoff — and honest UX
+## 9. Reconnect with capped exponential backoff - and honest UX
 
 **Where:** `useDeviceStream.ts`; banner in `Dashboard.tsx`.
 
 Drops schedule retries at 1 s → 2 s → 4 s → 8 s (cap 10 s), counter resets on
 success. The UI states it plainly: attempt number, live countdown, "showing
-last known values" — data stays on screen, greyed by staleness rather than
+last known values" - data stays on screen, greyed by staleness rather than
 blanked.
 
 **Why the cap matters:** uncapped backoff turns a long outage into a
@@ -137,8 +137,8 @@ operator dashboard that blanks on disconnect destroys situational awareness;
 
 **Where:** `_telemetry_loop` / `_emit_event` in `main.py`.
 
-The hot path does two things per frame — write to Postgres, fan out to
-sockets — and a failure of one never blocks the other. DB errors are logged
+The hot path does two things per frame - write to Postgres, fan out to
+sockets - and a failure of one never blocks the other. DB errors are logged
 with full tracebacks; the tick loop itself is wrapped so one bad tick can't
 kill the stream; `CancelledError` is re-raised for clean shutdown.
 
@@ -156,7 +156,7 @@ never leave buttons inverted relative to what the simulator is doing.
 
 **Why:** at 1 Hz, waiting for confirmation feels broken; pure optimism drifts.
 Optimism + periodic truth is the middle path (a real platform would also ack
-commands — see backend.md).
+commands - see backend.md).
 
 ## 12. Demo controls that exercise real paths
 
@@ -169,7 +169,7 @@ backoff/staleness/back-fill machinery runs; a fault just silences a device.
 The client cannot tell demo from disaster.
 
 **Why:** "simulated failure through the production code path" is the same
-philosophy as fault injection / chaos testing — if the demo needed fake UI
+philosophy as fault injection / chaos testing - if the demo needed fake UI
 states, the real states would be untested.
 
 ## 13. Presentational components, logic in hooks
@@ -198,7 +198,7 @@ convention greppable and the fix single-site.
 **Where:** home consumption (`EnergyFlowDiagram`), grid power in the
 simulators.
 
-No device measures "home load" — it's computed from the balance
+No device measures "home load" - it's computed from the balance
 (`home = solar − battery + grid`), and the simulator's grid value closes the
 same equation from the other side. The models can't disagree with themselves.
 
@@ -210,13 +210,13 @@ creates a consistency liability.
 
 ## Anti-patterns deliberately avoided
 
-- **No request/response cache library for push data** — the stream is a
+- **No request/response cache library for push data** - the stream is a
   subscription; TanStack Query would model it wrong. (The one REST read uses a
   20-line hook.)
-- **No UI/chart framework** — the entire visual layer is explainable CSS/SVG;
+- **No UI/chart framework** - the entire visual layer is explainable CSS/SVG;
   nothing to audit blind.
-- **No `any`, no unchecked casts** — the two narrowing points
+- **No `any`, no unchecked casts** - the two narrowing points
   (`telemetryOf`, validators) are explicit and commented.
-- **No God component** — the largest component is composition, not logic.
-- **No silent failure** — dropped frames log in dev; backend failures log with
+- **No God component** - the largest component is composition, not logic.
+- **No silent failure** - dropped frames log in dev; backend failures log with
   tracebacks; the UI names its degraded states instead of hiding them.

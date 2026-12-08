@@ -3,7 +3,7 @@
 The simulator stands in for the field: in production these numbers arrive from
 hardware (Modbus registers on the inverter and meter, a BMS on the battery, a
 vendor cloud API on the charger) and get normalised by the integration layer.
-Here they are generated — but **internally consistent**, so the dashboard shows
+Here they are generated - but **internally consistent**, so the dashboard shows
 a physically coherent site, not four independent random walks.
 
 It exists twice (the **dual-port rule**): `frontend/src/simulator/fleet.ts`
@@ -28,13 +28,13 @@ read.
 
 ## One tick (1 Hz)
 
-1. **Solar** — a Gaussian daylight bell (production ~06:00–20:00, peak at
+1. **Solar** - a Gaussian daylight bell (production ~06:00–20:00, peak at
    13:00) scaled to 8 kW, plus bounded jitter, clamped ≥ 0.
-2. **EV charger** — vehicles connect stochastically (~2 %/tick). While
+2. **EV charger** - vehicles connect stochastically (~2 %/tick). While
    connected (and not paused) it draws a constant 7.4 kW until the session
    reaches 22 kWh, then unplugs.
-3. **House load** — 0.4 kW baseline + upward-biased appliance noise + EV draw.
-4. **Battery orchestration** — *the automation layer in miniature*:
+3. **House load** - 0.4 kW baseline + upward-biased appliance noise + EV draw.
+4. **Battery orchestration** - *the automation layer in miniature*:
 
    ```
    surplus = solar − house_load
@@ -43,22 +43,22 @@ read.
    battery_hold                 →  0 (all surplus/deficit goes to the grid)
    ```
 
-5. **Grid closes the balance** — `grid = house_load + battery − solar`
+5. **Grid closes the balance** - `grid = house_load + battery − solar`
    (+ import / − export). The Home node in the flow diagram is *derived* from
    this same balance client-side (`home = solar − battery + grid`), exactly how
    a meter-less consumption figure is computed in reality.
-6. **Faulted devices are removed from the frame list** — a fault doesn't send
+6. **Faulted devices are removed from the frame list** - a fault doesn't send
    an "error frame"; the device goes *silent*, and the client's staleness
    detection is what surfaces it. This mirrors a dead field link.
 
 Statuses in frames: `error` (fault-flagged, only visible in the tick where the
 device still reports), `degraded` (battery at the SoC floor), otherwise
-`online`. `offline` never appears on the wire — it is client-derived.
+`online`. `offline` never appears on the wire - it is client-derived.
 
 ## Event rules (`lib/events.ts` ↔ `app/events.py`)
 
 Edge-triggered: each rule keeps a per-device boolean and fires **only on the
-false → true transition** — one crossing, one event, regardless of how long the
+false → true transition** - one crossing, one event, regardless of how long the
 condition holds.
 
 | Code | Trigger (edge) | Severity |
@@ -80,17 +80,17 @@ stream) so they appear even while a device is silent.
 Three controls exist to make the interesting edge states happen on demand
 instead of waiting for them:
 
-- **Simulate outage** — the transport refuses (re)connections for **7 s**
+- **Simulate outage** - the transport refuses (re)connections for **7 s**
   (`SIMULATED_OUTAGE_MS` in `lib/stream.ts`). The reconnect machinery cannot
   tell it from a dead backend, so the audience watches the real failure story:
   backoff attempts at ~1 s / 3 s / 7 s with a live countdown, last known values
-  kept, staleness flipping devices to Offline at the 5 s mark, then recovery —
+  kept, staleness flipping devices to Offline at the 5 s mark, then recovery -
   and in ws mode the event log back-fills from PostgreSQL. 7 s is tuned so the
   **third** retry is the one that succeeds.
-- **Inject fault** (per device) — the device stops reporting; ~5 s later
+- **Inject fault** (per device) - the device stops reporting; ~5 s later
   staleness marks it Offline. Toggling raises `fault_injected` /
   `fault_cleared` events.
-- **Pause charging / Hold battery** — commands flow UI → transport →
+- **Pause charging / Hold battery** - commands flow UI → transport →
   simulator; the effect is visible in the next frames (EV drops to 0 kW, the
   battery stops absorbing surplus and the grid takes it).
 
@@ -100,7 +100,7 @@ Wraps the simulator in a stream-shaped transport so mock mode exercises the
 same client code paths as the backend:
 
 - 350 ms simulated handshake before `onOpen`.
-- `onOpen` receives the same `StreamSnapshot` shape as the WS client — empty
+- `onOpen` receives the same `StreamSnapshot` shape as the WS client - empty
   seed/backlog (no store in the browser) but **real control positions**, so
   toggle state survives reconnects in mock mode too.
 - A shared 1 Hz loop drives all connections; it stops when the last consumer
@@ -112,8 +112,8 @@ same client code paths as the backend:
 Adding a device kind is a **compile-guided** change:
 
 1. Add the variant to the `Telemetry` union in `types.ts` and to `DeviceKind`.
-2. The compiler now fails every exhaustive `switch` — `primaryMetric`,
-   `deviceReadings`, `kindValueFormatter`, `validate.ts`, the evaluators —
+2. The compiler now fails every exhaustive `switch` - `primaryMetric`,
+   `deviceReadings`, `kindValueFormatter`, `validate.ts`, the evaluators -
    until each handles the new kind.
 3. Mirror the physics + event rules in **both** `fleet.ts`/`fleet.py` and
    `events.ts`/`events.py` (dual-port rule), emitting identical camelCase

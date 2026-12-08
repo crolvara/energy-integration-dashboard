@@ -1,5 +1,5 @@
 /**
- * HistoryChart — a larger time-series chart for the device drill-down. Same
+ * HistoryChart - a larger time-series chart for the device drill-down. Same
  * dependency-free SVG approach as the sparkline, with y-axis min/max labels, a
  * couple of gridlines, and a zero baseline for signed series.
  */

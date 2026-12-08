@@ -1,7 +1,7 @@
 /**
  * Runtime validation at the network boundary.
  *
- * Data arriving over the wire is `unknown` until proven otherwise — the server
+ * Data arriving over the wire is `unknown` until proven otherwise - the server
  * could send a malformed frame, a schema could drift, a proxy could truncate a
  * message. These guards turn untrusted JSON into a typed `Telemetry` (or `null`)
  * so nothing downstream has to trust the network. Hand-written rather than via a

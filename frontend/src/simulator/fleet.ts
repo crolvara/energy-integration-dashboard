@@ -1,11 +1,11 @@
 /**
- * FleetSimulator — a coherent physics model of one residential energy site.
+ * FleetSimulator - a coherent physics model of one residential energy site.
  *
  * This stands in for the *backend*: in production these numbers would arrive
  * from real hardware (Modbus registers on the inverter & meter, a vendor cloud
  * API on the EV charger, a BMS on the battery) and be normalised by the
  * integration layer. Here we generate them so the dashboard has something
- * realistic and *internally consistent* to render — surplus solar charges the
+ * realistic and *internally consistent* to render - surplus solar charges the
  * battery, then exports to grid; a deficit discharges the battery, then imports.
  *
  * The simulator owns no transport concerns; `gateway.ts` wraps it in a

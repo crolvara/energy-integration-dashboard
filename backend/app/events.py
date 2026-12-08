@@ -1,4 +1,4 @@
-"""Server-side event evaluator — the Python twin of the frontend `events.ts`.
+"""Server-side event evaluator - the Python twin of the frontend `events.ts`.
 
 Turns the telemetry stream into edge-triggered operational events (one crossing
 → one event). Events are persisted to PostgreSQL and broadcast to WebSocket
@@ -77,7 +77,7 @@ class EventEvaluator:
 
         elif kind == "ev_charger":
             if frame["vehicleConnected"] and not flags.ev_conn:
-                events.append(_make(frame["deviceId"], "info", "ev_connected", "EV connected — charging started"))
+                events.append(_make(frame["deviceId"], "info", "ev_connected", "EV connected - charging started"))
             if not frame["vehicleConnected"] and flags.ev_conn:
                 events.append(_make(frame["deviceId"], "info", "ev_complete", f"EV charging complete ({flags.last_session:.1f} kWh)"))
             flags.ev_conn = frame["vehicleConnected"]

@@ -6,7 +6,7 @@
 *.sh    text eol=lf
 Dockerfile text eol=lf
 
-# Binary assets — never touch these.
+# Binary assets - never touch these.
 *.png   binary
 *.jpg   binary
 *.ico   binary

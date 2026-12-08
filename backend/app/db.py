@@ -1,8 +1,8 @@
 """PostgreSQL data layer (asyncpg).
 
 Two tables:
-  * `devices`    — the static roster (the integration layer's device registry).
-  * `telemetry`  — an append-only time series of readings. `metric` stores the
+  * `devices`    - the static roster (the integration layer's device registry).
+  * `telemetry`  - an append-only time series of readings. `metric` stores the
                    primary value so the "recent history" query for sparklines is
                    a single indexed scan; `readings` keeps the full frame as
                    JSONB for everything else.

@@ -56,7 +56,7 @@ export function kindLabel(kind: DeviceKind): string {
 
 /**
  * The single most representative numeric reading for a device, used to drive
- * the sparkline history. Exhaustive over the telemetry union — adding a device
+ * the sparkline history. Exhaustive over the telemetry union - adding a device
  * kind is a compile error until it's handled here.
  */
 export function primaryMetric(t: Telemetry): number {
